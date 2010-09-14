@@ -1,10 +1,8 @@
 h2. Install dependencies
 
 bc. # yum -y install mysql-server
-
-bc. # yum -y install mysql-devel
-
-bc. # yum -y install sqlite
+# yum -y install mysql-devel
+# yum -y install sqlite
 
 bc. # yum -y install ruby
 
