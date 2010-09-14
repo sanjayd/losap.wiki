@@ -34,16 +34,20 @@ h2. Activate services
 
 @# chkconfig httpd on@
 
-h2.Set up database
+h2. Set up database
 
 @# mysql_secure_installation@
 Accept all defaults and set a password
 
-# mysql -uroot -hlocalhost -p
- > create database losap;
- > create user 'losap'@'localhost' identified by '<PASSWORD>';
- > grant all privileges on losap.* to 'losap'@'localhost';
- > flush privileges;
+@# mysql -uroot -hlocalhost -p@
+
+ @> create database losap;@
+
+ @> create user 'losap'@'localhost' identified by '<PASSWORD>';@
+
+ @> grant all privileges on losap.* to 'losap'@'localhost';@
+
+ @> flush privileges;@
 
 Create losap user
 -----------------
