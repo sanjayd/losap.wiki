@@ -1,4 +1,4 @@
 * role-based authorization
 * temporary badge numbers with letters
 * caching
-* add pagination to manage users tablesorter
+* pagination in manage users tablesorter
