@@ -1,5 +1,4 @@
 * role-based authorization
-* temporary badge numbers with letters
 * caching
 * PDF annual reports with PDFKit
 * look into sprockets
