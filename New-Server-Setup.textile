@@ -28,6 +28,8 @@ Accept all defaults and set a root password
 
 bc. # mysql -uroot -hlocalhost -p
 
+Choose a losap user password here:
+
 bc. > create database losap;
 > create user 'losap'@'localhost' identified by '<PASSWORD>';
 > grant all privileges on losap.* to 'losap'@'localhost';
@@ -47,7 +49,7 @@ $ git clone git://github.com/sanjayd/losap.git
 $ cd losap
 $ vim config/database.yml
 
-Line 24 - change to previously set password
+Line 24 - change to previously set losap database user password (not the database root password)
 
 The following must be run as root:
 
