@@ -1,2 +1,2 @@
-* annual reports
+* annual reports exclude standbys < 4 hours
 * role-based authorization
