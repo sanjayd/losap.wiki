@@ -23,6 +23,7 @@ bc. # service mysqld start
 h2. Set up database
 
 bc. # mysql_secure_installation
+
 Accept all defaults and set a root password
 
 bc. # mysql -uroot -hlocalhost -p
@@ -35,36 +36,33 @@ bc. > create database losap;
 
 h2. Create losap user
 
-@# groupadd losap@
-
-@# useradd -d /home/losap -s /bin/bash -g losap losap@
-
-@# chmod 755 /home/losap@
+bc. # groupadd losap
+# useradd -d /home/losap -s /bin/bash -g losap losap
+# chmod 755 /home/losap
 
 h2. Download, configure, and test app
 
-@# su - losap@
+bc. # su - losap
+$ git clone git://github.com/sanjayd/losap.git
+$ cd losap
+$ vim config/database.yml
 
-@$ git clone git://github.com/sanjayd/losap.git@
-
-@$ cd losap@
-
-@$ vim config/database.yml@
 Line 24 - change to previously set password
 
-@# rake gems:install@
-Note that this command must be run as root
+The following must be run as root:
 
-@$ rake db:setup@
+bc. # rake gems:install
 
-@$ rake test@
+bc. $ rake db:setup
+$ rake test
+
 Should be 0 failures, 0 errors for everything
 
-@$ RAILS_ENV=production rake db:setup@
+bc. $ RAILS_ENV=production rake db:setup
 
 h2. Configure Apache and Passenger
 
-@# passenger-install-apache2-module@
+bc. # passenger-install-apache2-module
 
 Copy the following into /etc/httpd/conf.d/losap.conf:
 
@@ -80,7 +78,7 @@ PassengerRuby /usr/bin/ruby
   </Directory>
 </VirtualHost>
 
-@# service httpd start@
+bc. # service httpd start
 
 h2. Hostname resolution
 
