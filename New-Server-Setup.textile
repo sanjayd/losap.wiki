@@ -88,3 +88,40 @@ bc. # service httpd start
 h2. Hostname resolution
 
 Make sure the client will resolve 'losap.ovfc' to the server, whether through DNS or through /etc/hosts
+
+h2. Draft script:
+
+bc. #!/bin/bash
+
+DB_ROOT_PASSWORD=BrAzEn
+DB_USER_PASSWORD=blargblarg
+
+yum -y install mysql-server
+yum -y install mysql-devel
+yum -y install sqlite
+yum -y install sqlite-devel
+yum -y install ruby
+yum -y install ruby-devel
+yum -y install rubygems
+yum -y install git
+yum -y install gcc-c++
+yum -y install httpd-devel
+gem install rails --no-rdoc --no-ri
+gem install mysql --no-rdoc --no-ri
+gem install sqlite3-ruby -v 1.2.5 --no-rdoc --no-ri
+gem install passenger --no-rdoc --no-ri
+
+service mysqld start
+chkconfig mysqld on
+chkconfig httpd on
+
+exec mysql_secure_installation <<EOF
+
+y
+$DB_ROOT_PASSWORD
+$DB_ROOT_PASSWORD
+y
+y
+y
+y
+EOF
