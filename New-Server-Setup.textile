@@ -63,6 +63,7 @@ $ rake test
 Should be 0 failures, 0 errors for everything
 
 bc. $ RAILS_ENV=production rake db:setup
+$ exit
 
 h2. Configure Apache and Passenger
 
