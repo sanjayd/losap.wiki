@@ -1,2 +1,3 @@
 * role-based authorization
 * enable temporary badge numbers with letters
+* caching
