@@ -1,4 +1,2 @@
-* periodically return to homepage
 * annual reports
-* manage members
 * undeleting conflicting sleepin/standby gives warning
