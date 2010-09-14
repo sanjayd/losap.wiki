@@ -2,3 +2,5 @@
 * monthly report management goes back through the current year
 * role-based authorization
 * cap LOSAP points on annual report
+* deleting member should go back to admin console
+* destroying members 
