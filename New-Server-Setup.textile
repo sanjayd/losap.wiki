@@ -41,13 +41,15 @@ Accept all defaults and set a root password
 
 @# mysql -uroot -hlocalhost -p@
 
- @> create database losap;@
+@> create database losap;@
 
- bc. > create user 'losap'@'localhost' identified by '<PASSWORD>';
+bc. > create user 'losap'@'localhost' identified by '<PASSWORD>';
 
- bc. > grant all privileges on losap.* to 'losap'@'localhost';
+bc. > grant all privileges on losap.* to 'losap'@'localhost';
 
- @> flush privileges;@
+@> flush privileges;@
+
+@> exit;@
 
 h2. Create losap user
 
