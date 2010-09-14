@@ -1,4 +1,5 @@
-h3. Install dependencies
+h2. Install dependencies
+
 @# yum -y install mysql-server@
 
 @# yum -y install mysql-devel@
@@ -25,18 +26,18 @@ h3. Install dependencies
 
 @# gem install passenger@
 
-Activate services
------------------
+h2. Activate services
+
 @# service mysqld start@
 
 @# chkconfig mysqld on@
 
 @# chkconfig httpd on@
 
-Set up database
----------------
-# mysql_secure_installation
- o accept all defaults and set a password
+h2.Set up database
+
+@# mysql_secure_installation@
+Accept all defaults and set a password
 
 # mysql -uroot -hlocalhost -p
  > create database losap;
