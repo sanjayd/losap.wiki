@@ -1,5 +1,4 @@
-Install dependencies
---------------------
+===Install dependencies===
 @# yum -y install mysql-server@
 
 @# yum -y install mysql-devel@
@@ -28,9 +27,11 @@ Install dependencies
 
 Activate services
 -----------------
-# service mysqld start
-# chkconfig mysqld on
-# chkconfig httpd on
+@# service mysqld start@
+
+@# chkconfig mysqld on@
+
+@# chkconfig httpd on@
 
 Set up database
 ---------------
