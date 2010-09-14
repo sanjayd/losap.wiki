@@ -1,77 +1,42 @@
-h2. Install dependencies
+The following script will install the app on a base Fedora installation. It takes care of all package dependencies and configuration. It must be run as root. It takes two parameters, the desired database root password and the desired database user password.
 
-bc. # yum -y install mysql-server
-# yum -y install mysql-devel
-# yum -y install sqlite
-# yum -y install sqlite-devel
-# yum -y install ruby
-# yum -y install ruby-devel
-# yum -y install rubygems
-# yum -y install git
-# yum -y install gcc-c++
-# yum -y install httpd-devel
-# gem install rails --no-rdoc --no-ri
-# gem install mysql --no-rdoc --no-ri
-# gem install sqlite3-ruby -v 1.2.5 --no-rdoc --no-ri
-# gem install passenger --no-rdoc --no-ri
+bc. [root@fedora ~]# ./install 
+Usage: install db_root_password db_user_password
 
-h2. Activate services
+bc.. #!/bin/bash
+# Installs and configures losap on a new base Fedora installation
 
-bc. # service mysqld start
-# chkconfig mysqld on
-# chkconfig httpd on
+if [ ! $# -eq 2 ]
+then
+  echo "Usage: `basename $0` db_root_password db_user_password"
+  exit 1
+fi
 
-h2. Set up database
+INSTALL_DIR=`pwd`
+DB_ROOT_PASSWORD=$1
+DB_USER_PASSWORD=$2
+MYSQL_SECURE_SQL=mysql_secure.sql
+DB_CONFIG_SQL=db_config.sql
+LOSAP_CONF=losap.conf
 
-bc. # mysql_secure_installation
+# Write out sql scripts and apache conf file
+cat > $MYSQL_SECURE_SQL <<EOF
+update mysql.user set Password=PASSWORD('root_password') where User='root';
+delete from mysql.user where User='root' and Host!='localhost';
+drop database test;
+delete from mysql.db where Db='test' or Db='test\\_%';
+flush privileges;
+EOF
 
-Accept all defaults and set a root password
+cat > $DB_CONFIG_SQL <<EOF
+create database losap;
+create user 'losap'@'localhost' identified by 'new_password';
+grant all privileges on losap.* to 'losap'@'localhost';
+flush privileges;
+EOF
 
-bc. # mysql -uroot -hlocalhost -p
-
-Choose a losap user password here:
-
-bc. > create database losap;
-> create user 'losap'@'localhost' identified by '<PASSWORD>';
-> grant all privileges on losap.* to 'losap'@'localhost';
-> flush privileges;
-> exit;
-
-h2. Create losap user
-
-bc. # groupadd losap
-# useradd -d /home/losap -s /bin/bash -g losap losap
-# chmod 755 /home/losap
-
-h2. Download, configure, and test app
-
-bc. # su - losap
-$ git clone git://github.com/sanjayd/losap.git
-$ cd losap
-$ vim config/database.yml
-
-Line 24 - change to previously set losap database user password (not the database root password)
-
-bc. $ exit
-# cd /home/losap/losap
-# rake gems:install
-# su - losap
-$ cd losap
-$ rake db:setup
-$ rake test
-
-Should be 0 failures, 0 errors for everything
-
-bc. $ RAILS_ENV=production rake db:setup
-$ exit
-
-h2. Configure Apache and Passenger
-
-bc. # passenger-install-apache2-module
-
-Copy the following into /etc/httpd/conf.d/losap.conf:
-
-bc. LoadModule passenger_module /usr/lib/ruby/gems/1.8/gems/passenger-2.2.15/ext/apache2/mod_passenger.so
+cat > $LOSAP_CONF <<EOF
+LoadModule passenger_module /usr/lib/ruby/gems/1.8/gems/passenger-2.2.15/ext/apache2/mod_passenger.so
 PassengerRoot /usr/lib/ruby/gems/1.8/gems/passenger-2.2.15
 PassengerRuby /usr/bin/ruby
 <VirtualHost *:80>
@@ -82,9 +47,51 @@ PassengerRuby /usr/bin/ruby
     Options -MultiViews            
   </Directory>
 </VirtualHost>
+EOF
 
-bc. # service httpd start
+# Install prerequisite packages
+yum -y install mysql-server
+yum -y install mysql-devel
+yum -y install ruby
+yum -y install ruby-devel
+yum -y install rubygems
+yum -y install git
+yum -y install gcc-c++
+yum -y install httpd-devel
+gem install rails --no-rdoc --no-ri
+gem install mysql --no-rdoc --no-ri
+gem install passenger --no-rdoc --no-ri
 
-h2. Hostname resolution
+# Start mysql and register services
+service mysqld start
+chkconfig mysqld on
+chkconfig httpd on
 
-Make sure the client will resolve 'losap.ovfc' to the server, whether through DNS or through /etc/hosts
+# Secure DBMS
+sed "s/root_password/$DB_ROOT_PASSWORD/g" mysql_secure.sql | mysql -uroot -hlocalhost
+
+# Create database
+sed "s/new_password/$DB_USER_PASSWORD/g" db_config.sql | mysql -uroot -hlocalhost -p$DB_ROOT_PASSWORD
+
+# Set up losap user
+groupadd losap
+useradd -d /home/losap -s /bin/bash -g losap losap
+chmod 755 /home/losap
+
+# Download app
+su - -c"cd /home/losap && git clone git://github.com/sanjayd/losap.git" losap
+cd /home/losap/losap
+sed -i "s/ovlosapfc/$DB_USER_PASSWORD/g" config/database.yml
+rake gems:install
+cd $INSTALL_DIR
+su - -c"cd /home/losap/losap && RAILS_ENV=production rake db:setup" losap
+
+# Configure and start apache
+passenger-install-apache2-module -a
+cp losap.conf /etc/httpd/conf.d/
+service httpd start
+
+# Delete temporary files
+rm -f $MYSQL_SECURE_SQL
+rm -f $DB_CONFIG_SQL
+rm -f $LOSAP_CONF
