@@ -2,4 +2,3 @@
 * annual reports
 * manage members
 * undeleting conflicting sleepin/standby gives warning
-* add /year/month routes to member/show
