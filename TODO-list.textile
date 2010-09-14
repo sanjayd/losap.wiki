@@ -1,2 +1,2 @@
 * annual reports
-* authentication
+* role-based authorization
