@@ -1,0 +1,75 @@
+Install dependencies
+--------------------
+@# yum -y install mysql-server@
+@# yum -y install mysql-devel@
+@# yum -y install sqlite@
+@# yum -y install ruby@
+@# yum -y install ruby-devel@
+@# yum -y install rubygems@
+@# yum -y install git@
+@# yum -y install gcc-c++@
+@# yum -y install httpd-devel@
+@# gem install rails@
+@# gem install mysql@
+@# gem install sqlite3-ruby@
+@# gem install passenger@
+
+Activate services
+-----------------
+# service mysqld start
+# chkconfig mysqld on
+# chkconfig httpd on
+
+Set up database
+---------------
+# mysql_secure_installation
+ o accept all defaults and set a password
+
+# mysql -uroot -hlocalhost -p
+ > create database losap;
+ > create user 'losap'@'localhost' identified by '<PASSWORD>';
+ > grant all privileges on losap.* to 'losap'@'localhost';
+ > flush privileges;
+
+Create losap user
+-----------------
+# groupadd losap
+# useradd -d /home/losap -s /bin/bash -g losap losap
+# chmod 755 /home/losap
+
+Download, configure, and test app
+--------------------------
+# su - losap
+$ git clone git://github.com/sanjayd/losap.git
+$ cd losap
+$ vim config/database.yml
+ o line 24 - change to previously set password
+# rake gems:install
+$ rake db:setup
+$ rake test
+ o should be 0 failures, 0 errors for everything
+$ RAILS_ENV=production rake db:setup
+
+Configure Apache and Passenger
+------------------------------
+# passenger-install-apache2-module
+
+copy the following into /etc/httpd/conf.d/losap.conf
+LoadModule passenger_module /usr/lib/ruby/gems/1.8/gems/passenger-2.2.15/ext/apache2/mod_passenger.so
+PassengerRoot /usr/lib/ruby/gems/1.8/gems/passenger-2.2.15
+PassengerRuby /usr/bin/ruby
+
+<VirtualHost *:80>
+  ServerName losap.ovfc
+  DocumentRoot /home/losap/losap/public
+  <Directory /home/losap/losap/public>
+    AllowOverride all              
+    Options -MultiViews            
+  </Directory>
+</VirtualHost>
+
+# service httpd start
+
+Hostname resolution
+-------------------
+Make sure the client will resolve 'losap.ovfc' to the server, whether through DNS or through /etc/hosts
