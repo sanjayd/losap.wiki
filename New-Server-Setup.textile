@@ -3,6 +3,7 @@ h2. Install dependencies
 bc. # yum -y install mysql-server
 # yum -y install mysql-devel
 # yum -y install sqlite
+# yum -y install sqlite-devel
 # yum -y install ruby
 # yum -y install ruby-devel
 # yum -y install rubygems
@@ -11,7 +12,7 @@ bc. # yum -y install mysql-server
 # yum -y install httpd-devel
 # gem install rails
 # gem install mysql
-# gem install sqlite3-ruby
+# gem install sqlite3-ruby -v 1.2.5
 # gem install passenger
 
 h2. Activate services
