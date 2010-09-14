@@ -1,6 +1,6 @@
 h3. Want
 
-* role-based authorization
+* admin management
 * caching
 
 h3. Nice to have
