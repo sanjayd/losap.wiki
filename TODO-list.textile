@@ -2,3 +2,4 @@
 * annual reports
 * undeleting conflicting sleepin/standby gives warning
 * add /year/month routes to member/show
+* default lock month and run report selects to previous month, and only show last 12 months
