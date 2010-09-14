@@ -49,14 +49,13 @@ bc. # su - losap
 $ git clone git://github.com/sanjayd/losap.git
 $ cd losap
 $ vim config/database.yml
+$ exit
 
 Line 24 - change to previously set losap database user password (not the database root password)
 
-The following must be run as root:
-
 bc. # rake gems:install
-
-bc. $ rake db:setup
+# su - losap
+$ rake db:setup
 $ rake test
 
 Should be 0 failures, 0 errors for everything
