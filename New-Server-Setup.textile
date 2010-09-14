@@ -43,9 +43,9 @@ Accept all defaults and set a root password
 
  @> create database losap;@
 
- @> create user 'losap'@'localhost' identified by '<PASSWORD>';@
+ bc. > create user 'losap'@'localhost' identified by '<PASSWORD>';
 
- @> grant all privileges on losap.* to 'losap'@'localhost';@
+ bc. > grant all privileges on losap.* to 'losap'@'localhost';
 
  @> flush privileges;@
 
