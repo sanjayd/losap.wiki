@@ -1,4 +1,9 @@
+h3. Want
+
 * role-based authorization
 * caching
+
+h3. Nice to have
+
 * PDF annual reports with PDFKit
 * look into sprockets
