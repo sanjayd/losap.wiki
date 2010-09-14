@@ -1,0 +1,4 @@
+* periodically return to homepage
+* admins lock out months
+* annual reports
+* undeleting conflicting sleepin/standby gives warning
