@@ -1,6 +1,7 @@
 h3. Want
 
 * admin management
+* change fixtures to factories
 * caching
 
 h3. Nice to have
