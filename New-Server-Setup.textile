@@ -37,7 +37,7 @@ h2. Activate services
 h2. Set up database
 
 @# mysql_secure_installation@
-Accept all defaults and set a password
+Accept all defaults and set a root password
 
 @# mysql -uroot -hlocalhost -p@
 
