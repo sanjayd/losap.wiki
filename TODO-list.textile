@@ -3,3 +3,4 @@
 * caching
 * pagination in manage users tablesorter
 * PDF annual reports with PDFKit
+* look into sprockets
