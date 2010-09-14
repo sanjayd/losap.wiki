@@ -1,6 +1,7 @@
 h3. Want
 
 * admin management
+* bulk member loading
 * change fixtures to factories
 * caching
 
