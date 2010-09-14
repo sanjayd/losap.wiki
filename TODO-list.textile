@@ -3,4 +3,4 @@
 * role-based authorization
 * cap LOSAP points on annual report
 * deleting member should go back to admin console
-* destroying members 
+* destroying members should destroy their sleepins and standbys too
