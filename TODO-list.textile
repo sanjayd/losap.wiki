@@ -1,3 +1,2 @@
-* annual reports exclude standbys < 4 hours
 * monthly report management goes back through the current year
 * role-based authorization
