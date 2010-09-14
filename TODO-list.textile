@@ -1,2 +1,3 @@
 * annual reports
 * undeleting conflicting sleepin/standby gives warning
+* authentication
