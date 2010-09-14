@@ -2,3 +2,4 @@
 * temporary badge numbers with letters
 * caching
 * pagination in manage users tablesorter
+* PDF annual reports with PDFKit
