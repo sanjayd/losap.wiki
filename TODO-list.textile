@@ -1,2 +1,3 @@
 * monthly report management goes back through the current year
 * role-based authorization
+* enable temporary badge numbers with letters
