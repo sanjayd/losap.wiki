@@ -1,8 +1,5 @@
 h3. Want
 
-* index foreign keys
-* clean up member reference in sleepin and standby models
-* in sleepin and standby controllers, restrict find_member filter to actions that need it
 * role-based authorization
 * caching
 
