@@ -95,8 +95,8 @@ PassengerRuby /usr/bin/ruby
   </Directory>
 </VirtualHost>
 
-# service httpd start
+@# service httpd start@
 
-Hostname resolution
--------------------
+h2. Hostname resolution
+
 Make sure the client will resolve 'losap.ovfc' to the server, whether through DNS or through /etc/hosts
