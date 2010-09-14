@@ -43,30 +43,39 @@ Accept all defaults and set a password
 
  @> create database losap;@
 
- @> create user 'losap'\\@'localhost' identified by '<PASSWORD>';@
+ @> create user 'losap'@'localhost' identified by '<PASSWORD>';@
 
- @> grant all privileges on losap.* to 'losap'\\@'localhost';@
+ @> grant all privileges on losap.* to 'losap'@'localhost';@
 
  @> flush privileges;@
 
-Create losap user
------------------
-# groupadd losap
-# useradd -d /home/losap -s /bin/bash -g losap losap
-# chmod 755 /home/losap
+h2. Create losap user
 
-Download, configure, and test app
---------------------------
-# su - losap
-$ git clone git://github.com/sanjayd/losap.git
-$ cd losap
-$ vim config/database.yml
- o line 24 - change to previously set password
-# rake gems:install
-$ rake db:setup
-$ rake test
- o should be 0 failures, 0 errors for everything
-$ RAILS_ENV=production rake db:setup
+@# groupadd losap@
+
+@# useradd -d /home/losap -s /bin/bash -g losap losap@
+
+@# chmod 755 /home/losap@
+
+h2. Download, configure, and test app
+
+@# su - losap@
+
+@$ git clone git://github.com/sanjayd/losap.git@
+
+@$ cd losap@
+
+@$ vim config/database.yml@
+line 24 - change to previously set password
+
+@# rake gems:install@
+
+@$ rake db:setup@
+
+@$ rake test@
+should be 0 failures, 0 errors for everything
+
+@$ RAILS_ENV=production rake db:setup@
 
 Configure Apache and Passenger
 ------------------------------
