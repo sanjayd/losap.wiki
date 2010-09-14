@@ -1,4 +1,4 @@
-===Install dependencies===
+h3. Install dependencies
 @# yum -y install mysql-server@
 
 @# yum -y install mysql-devel@
