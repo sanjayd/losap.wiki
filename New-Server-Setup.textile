@@ -10,10 +10,10 @@ bc. # yum -y install mysql-server
 # yum -y install git
 # yum -y install gcc-c++
 # yum -y install httpd-devel
-# gem install rails
-# gem install mysql
-# gem install sqlite3-ruby -v 1.2.5
-# gem install passenger
+# gem install rails --no-rdoc --no-ri
+# gem install mysql --no-rdoc --no-ri
+# gem install sqlite3-ruby -v 1.2.5 --no-rdoc --no-ri
+# gem install passenger --no-rdoc --no-ri
 
 h2. Activate services
 
