@@ -91,7 +91,7 @@ Make sure the client will resolve 'losap.ovfc' to the server, whether through DN
 
 h2. Draft script:
 
-bc. #!/bin/bash
+bc.. #!/bin/bash
 
 DB_ROOT_PASSWORD=BrAzEn
 DB_USER_PASSWORD=blargblarg
