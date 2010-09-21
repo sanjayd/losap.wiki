@@ -1,6 +1,7 @@
 h3. Want
 
 * do something while waiting for monthly report
+* time out admin sessions
 * admin management
 * bulk member loading
 * change fixtures to factories
