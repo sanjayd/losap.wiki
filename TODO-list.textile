@@ -1,5 +1,6 @@
 h3. Want
 
+* openid admin auth
 * do something while waiting for monthly report
 * time out admin sessions
 * admin management
