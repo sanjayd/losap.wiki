@@ -1,3 +1,7 @@
+h3. Need
+* locked months of previous year appear in "lock months" menu
+* better presentation of annual report
+
 h3. Want
 
 * openid admin auth
