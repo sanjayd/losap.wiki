@@ -18,6 +18,7 @@ DB_USER_PASSWORD=$2
 MYSQL_SECURE_SQL=mysql_secure.sql
 DB_CONFIG_SQL=db_config.sql
 LOSAP_CONF=losap.conf
+LOSAP_USER_SH=losap_user.sh
 
 # Write out sql scripts and apache conf file
 cat > $MYSQL_SECURE_SQL <<EOF
@@ -36,9 +37,9 @@ flush privileges;
 EOF
 
 cat > $LOSAP_CONF <<EOF
-LoadModule passenger_module /usr/lib/ruby/gems/1.8/gems/passenger-3.0.7/ext/apache2/mod_passenger.so
-PassengerRoot /usr/lib/ruby/gems/1.8/gems/passenger-3.0.7
-PassengerRuby /usr/bin/ruby
+LoadModule passenger_module /home/losap/.rvm/gems/ruby-1.9.2-p290@losap/gems/passenger-3.0.8/ext/apache2/mod_passenger.so
+PassengerRoot /home/losap/.rvm/gems/ruby-1.9.2-p290@losap/gems/passenger-3.0.8
+PassengerRuby /home/losap/.rvm/wrappers/ruby-1.9.2-p290@losap/ruby
 <VirtualHost *:80>
   ServerName losap.ovfc
   DocumentRoot /home/losap/losap/public
@@ -49,19 +50,37 @@ PassengerRuby /usr/bin/ruby
 </VirtualHost>
 EOF
 
+cat > $LOSAP_USER_SH <<EOF
+#!/bin/bash
+# Install RVM
+curl -s https://rvm.beginrescueend.com/install/rvm -o rvm-installer
+chmod +x rvm-installer
+./rvm-installer
+rm rvm-installer
+. /home/losap/.bashrc
+
+# Install Ruby 1.9.2 and create a gemset
+rvm install 1.9.2
+rvm use 1.9.2
+rvm gemset create losap
+rvm gemset use losap
+
+# Install LOSAP, its requisite gems, and set up the database
+git clone git://github.com/sanjayd/losap
+cd losap
+sed -i s/ovlosapfc/$DB_USER_PASSWORD/g config/database.yml
+gem install bundler
+bundle install --without development test
+RAILS_ENV=production rake db:setup
+rvm rvmrc trust /home/losap/losap
+
+# Install Passenger
+gem install passenger
+passenger-install-apache2-module -a
+EOF
+
 # Install prerequisite packages
-yum -y install mysql-server
-yum -y install mysql-devel
-yum -y install ruby
-yum -y install ruby-devel
-yum -y install rubygems
-yum -y install git
-yum -y install gcc-c++
-yum -y install httpd-devel
-yum -y install curl-devel
-gem install rails --no-rdoc --no-ri --version 2.3.11
-gem install mysql --no-rdoc --no-ri
-gem install passenger --no-rdoc --no-ri
+yum install -y mysql-server mysql-devel git gcc-c++ httpd-devel curl-devel
 
 # Start mysql and register services
 service mysqld start
@@ -79,20 +98,13 @@ groupadd losap
 useradd -d /home/losap -s /bin/bash -g losap losap
 chmod 755 /home/losap
 
-# Download app
-su - -c"cd /home/losap && git clone git://github.com/sanjayd/losap.git" losap
-cd /home/losap/losap
-sed -i "s/ovlosapfc/$DB_USER_PASSWORD/g" config/database.yml
-rake gems:install
-cd $INSTALL_DIR
-su - -c"cd /home/losap/losap && RAILS_ENV=production rake db:setup" losap
+mv $LOSAP_USER_SH /home/losap
+su - -c"cd /home/losap && sh $LOSAP_USER_SH" losap
 
-# Configure and start apache
-passenger-install-apache2-module -a
-cp losap.conf /etc/httpd/conf.d/
+cp $LOSAP_CONF /etc/httpd/conf.d
 service httpd start
 
-# Delete temporary files
 rm -f $MYSQL_SECURE_SQL
 rm -f $DB_CONFIG_SQL
 rm -f $LOSAP_CONF
+rm -f /home/losap/$LOSAP_USER_SH
