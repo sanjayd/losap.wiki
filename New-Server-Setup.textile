@@ -58,6 +58,7 @@ chmod +x rvm-installer
 ./rvm-installer
 rm rvm-installer
 . /home/losap/.bashrc
+echo 'export rvm_project_rvmrc=1' >> $HOME/.rvmrc && rvm reload
 
 # Install Ruby 1.9.2 and create a gemset
 rvm install 1.9.2
@@ -80,7 +81,7 @@ passenger-install-apache2-module -a
 EOF
 
 # Install prerequisite packages
-yum install -y mysql-server mysql-devel git gcc-c++ httpd-devel curl-devel
+yum install -y mysql-server mysql-devel git gcc-c++ httpd-devel curl-devel ncurses-devel readline-devel
 
 # Start mysql and register services
 service mysqld start
