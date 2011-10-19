@@ -73,6 +73,7 @@ sed -i s/ovlosapfc/$DB_USER_PASSWORD/g config/database.yml
 gem install bundler
 bundle install --without development test
 RAILS_ENV=production rake db:setup
+RAILS_ENV=production rake assets:precompile
 rvm rvmrc trust /home/losap/losap
 
 # Install Passenger
