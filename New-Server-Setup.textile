@@ -82,7 +82,7 @@ passenger-install-apache2-module -a
 EOF
 
 # Install prerequisite packages
-yum install -y mysql-server mysql-devel git gcc-c++ httpd-devel curl-devel ncurses-devel readline-devel
+yum install -y mysql-server mysql-devel git gcc-c++ libtool httpd-devel curl-devel ncurses-devel readline-devel
 
 # Start mysql and register services
 service mysqld start
