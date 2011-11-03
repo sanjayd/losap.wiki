@@ -1,10 +1,10 @@
-The following script will install the app on a base Fedora installation with selinux turned off. It takes care of all package dependencies and configuration. It must be run as root. It takes two parameters, the desired database root password and the desired database user password.
+The following script will install the app on a base CentOS installation with selinux turned off and the "Development Tools" package group installed. It takes care of all package dependencies and configuration. It must be run as root. It takes two parameters, the desired database root password and the desired database user password.
 
 bc. [root@fedora ~]# ./install 
 Usage: install db_root_password db_user_password
 
 bc.. #!/bin/bash
-# Installs and configures losap on a new base Fedora installation
+# Installs and configures losap on a new base CentOS installation
 
 if [ ! $# -eq 2 ]
 then
