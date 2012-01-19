@@ -6,6 +6,8 @@ Usage: install db_root_password db_user_password
 bc.. #!/bin/bash
 # Installs and configures losap on a new base CentOS installation
 
+set -e
+
 if [ ! $# -eq 2 ]
 then
   echo "Usage: `basename $0` db_root_password db_user_password"
@@ -52,12 +54,15 @@ EOF
 
 cat > $LOSAP_USER_SH <<EOF
 #!/bin/bash
+
+set -e
+
 # Install RVM
 curl -s https://rvm.beginrescueend.com/install/rvm -o rvm-installer
 chmod +x rvm-installer
 ./rvm-installer
 rm rvm-installer
-. /home/losap/.bashrc
+. /home/losap/.bash_profile
 echo 'export rvm_project_rvmrc=1' >> /home/losap/.rvmrc && rvm reload
 
 # Install Ruby 1.9.2 and create a gemset
