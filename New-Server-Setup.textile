@@ -62,6 +62,7 @@ curl -s https://raw.github.com/wayneeseguin/rvm/master/binscripts/rvm-installer 
 chmod +x rvm-installer
 ./rvm-installer
 rm rvm-installer
+source /home/losap/.rvm/scripts/rvm
 . /home/losap/.bash_profile
 echo 'export rvm_project_rvmrc=1' >> /home/losap/.rvmrc && rvm reload
 
