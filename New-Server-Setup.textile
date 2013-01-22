@@ -39,8 +39,8 @@ flush privileges;
 EOF
 
 cat > $LOSAP_CONF <<EOF
-LoadModule passenger_module /home/losap/.rvm/gems/ruby-1.9.3-p374@losap/gems/passenger-3.0.17/ext/apache2/mod_passenger.so
-PassengerRoot /home/losap/.rvm/gems/ruby-1.9.3-p374@losap/gems/passenger-3.0.17
+LoadModule passenger_module /home/losap/.rvm/gems/ruby-1.9.3-p374@losap/gems/passenger-3.0.19/ext/apache2/mod_passenger.so
+PassengerRoot /home/losap/.rvm/gems/ruby-1.9.3-p374@losap/gems/passenger-3.0.19
 PassengerRuby /home/losap/.rvm/wrappers/ruby-1.9.3-p374@losap/ruby
 <VirtualHost *:80>
   ServerName losap.ovfc
