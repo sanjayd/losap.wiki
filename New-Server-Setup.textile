@@ -39,9 +39,9 @@ flush privileges;
 EOF
 
 cat > $LOSAP_CONF <<EOF
-LoadModule passenger_module /home/losap/.rvm/gems/ruby-1.9.3-p374@losap/gems/passenger-3.0.19/ext/apache2/mod_passenger.so
-PassengerRoot /home/losap/.rvm/gems/ruby-1.9.3-p374@losap/gems/passenger-3.0.19
-PassengerRuby /home/losap/.rvm/wrappers/ruby-1.9.3-p374@losap/ruby
+LoadModule passenger_module /home/losap/.rvm/gems/ruby-1.9.3-p392@losap/gems/passenger-3.0.19/ext/apache2/mod_passenger.so
+PassengerRoot /home/losap/.rvm/gems/ruby-1.9.3-p392@losap/gems/passenger-3.0.19
+PassengerRuby /home/losap/.rvm/wrappers/ruby-1.9.3-p392@losap/ruby
 <VirtualHost *:80>
   ServerName losap.ovfc
   DocumentRoot /home/losap/losap/public
@@ -58,17 +58,14 @@ cat > $LOSAP_USER_SH <<EOF
 set -e
 
 # Install RVM
-curl -s https://raw.github.com/wayneeseguin/rvm/master/binscripts/rvm-installer -o rvm-installer
-chmod +x rvm-installer
-./rvm-installer
-rm rvm-installer
+curl -L https://get.rvm.io | bash -s stable
 source /home/losap/.rvm/scripts/rvm
 . /home/losap/.bash_profile
 echo 'export rvm_project_rvmrc=1' >> /home/losap/.rvmrc && rvm reload
 
 # Install Ruby 1.9.3 and create a gemset
-rvm install 1.9.3-p374
-rvm use 1.9.3-p374
+rvm install 1.9.3-p392
+rvm use 1.9.3-p392
 rvm gemset create losap
 rvm gemset use losap
 
