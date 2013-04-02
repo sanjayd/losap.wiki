@@ -55,8 +55,6 @@ EOF
 cat > $LOSAP_USER_SH <<EOF
 #!/bin/bash
 
-set -e
-
 # Install RVM
 curl -L https://get.rvm.io | bash -s stable
 source /home/losap/.rvm/scripts/rvm
