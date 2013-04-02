@@ -116,3 +116,4 @@ rm -f $MYSQL_SECURE_SQL
 rm -f $DB_CONFIG_SQL
 rm -f $LOSAP_CONF
 rm -f /home/losap/$LOSAP_USER_SH
+rm -f epel-release-6-8.noarch.rpm
