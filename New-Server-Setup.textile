@@ -39,9 +39,9 @@ flush privileges;
 EOF
 
 cat > $LOSAP_CONF <<EOF
-LoadModule passenger_module /home/losap/.rvm/gems/ruby-1.9.3-p484@losap/gems/passenger-3.0.19/ext/apache2/mod_passenger.so
-PassengerRoot /home/losap/.rvm/gems/ruby-1.9.3-p484@losap/gems/passenger-3.0.19
-PassengerRuby /home/losap/.rvm/wrappers/ruby-1.9.3-p484@losap/ruby
+LoadModule passenger_module /home/losap/.rvm/gems/ruby-1.9.3-p545@losap/gems/passenger-3.0.19/ext/apache2/mod_passenger.so
+PassengerRoot /home/losap/.rvm/gems/ruby-1.9.3-p545@losap/gems/passenger-3.0.19
+PassengerRuby /home/losap/.rvm/wrappers/ruby-1.9.3-p545@losap/ruby
 <VirtualHost *:80>
   ServerName losap.ovfc
   DocumentRoot /home/losap/losap/public
@@ -62,8 +62,8 @@ source /home/losap/.rvm/scripts/rvm
 echo 'export rvm_project_rvmrc=1' >> /home/losap/.rvmrc && rvm reload
 
 # Install Ruby 1.9.3 and create a gemset
-rvm install 1.9.3-p484
-rvm use 1.9.3-p484
+rvm install 1.9.3-p545
+rvm use 1.9.3-p545
 rvm gemset create losap
 rvm gemset use losap
 
