@@ -87,7 +87,7 @@ wget http://dl.fedoraproject.org/pub/epel/6/x86_64/epel-release-6-8.noarch.rpm
 rpm -Uvh epel-release-6-8.noarch.rpm
 
 # Install prerequisite packages
-yum install -y mysql-server mysql-devel httpd-devel curl-devel ncurses-devel readline-devel libyaml-devel libffi-devel libxslt-devel
+yum install -y mysql-server mysql-devel httpd-devel curl-devel ncurses-devel readline-devel libyaml-devel libffi-devel libxslt-devel sqlite-devel
 
 # Start mysql and register services
 service mysqld start
